@@ -10,8 +10,8 @@ import io.github.pistonpoek.magicalscepter.registry.ModRegistryKeys;
 import io.github.pistonpoek.magicalscepter.spell.Spell;
 import io.github.pistonpoek.magicalscepter.spell.cast.delay.SpellCastingManager;
 import io.github.pistonpoek.magicalscepter.util.ModIdentifier;
-import java.util.Collection;
 import net.minecraft.commands.CommandBuildContext;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -22,6 +22,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+
+import java.util.Collection;
 
 /**
  * Command that can be used by living entities to cast or clear spells.
@@ -52,7 +54,7 @@ public class SpellCommand {
                                 Commands.CommandSelection environment) {
         dispatcher.register(
                 Commands.literal("spell")
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                         .then(
                                 Commands.literal("clear")
                                         .executes(context -> executeClear(
@@ -70,8 +72,7 @@ public class SpellCommand {
                                         .then(
                                                 Commands.argument("targets", EntityArgument.entities())
                                                         .then(
-                                                                Commands.argument("spell", ResourceArgument
-                                                                                .resource(registryAccess, ModRegistryKeys.SPELL))
+                                                                Commands.argument("spell", ResourceArgument.resource(ModRegistryKeys.SPELL))
                                                                         .executes(
                                                                                 context -> executeCast(
                                                                                         context.getSource(),

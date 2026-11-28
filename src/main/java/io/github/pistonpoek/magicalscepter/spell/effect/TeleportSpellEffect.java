@@ -2,7 +2,6 @@ package io.github.pistonpoek.magicalscepter.spell.effect;
 
 import com.mojang.serialization.MapCodec;
 import io.github.pistonpoek.magicalscepter.spell.cast.context.SpellContext;
-import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
@@ -10,6 +9,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.Set;
 
 public record TeleportSpellEffect() implements SpellEffect {
     public static final MapCodec<TeleportSpellEffect> MAP_CODEC = MapCodec.unit(new TeleportSpellEffect());
@@ -21,7 +22,7 @@ public record TeleportSpellEffect() implements SpellEffect {
         Entity target = context.target();
 
         double positionX = position.x();
-        double positionY = Mth.clamp(
+        double positionY = Mth.clampedLerp(
                 position.y(),
                 world.getMinY(),
                 world.getMinY() + world.getLogicalHeight() - 1

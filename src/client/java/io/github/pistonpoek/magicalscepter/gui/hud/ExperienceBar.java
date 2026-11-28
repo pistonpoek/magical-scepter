@@ -1,12 +1,17 @@
 package io.github.pistonpoek.magicalscepter.gui.hud;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.contextualbar.ContextualBar;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 
-public class ExperienceBar {
+/**
+ * Utility class for experience bar rendering.
+ *
+ * @see net.minecraft.client.gui.contextualbar.ExperienceBar
+ */
+public final class ExperienceBar {
     /**
      * Render an experience bar section with the specified texture and positions.
      *
@@ -23,7 +28,7 @@ public class ExperienceBar {
         if (width <= 0) {
             return;
         }
-        context.blitSprite(RenderPipelines.GUI_TEXTURED, texture, ContextualBar.WIDTH, ContextualBar.HEIGHT,
+        context.blitSprite(GuiPipeline.TEXTURED, texture, ContextualBar.WIDTH, ContextualBar.HEIGHT,
                 startX, 0, x + startX, y, width, ContextualBar.HEIGHT);
     }
 

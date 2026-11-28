@@ -138,7 +138,7 @@ public class Spells {
                 .addCast(SpellCast.builder()
                         .addTransformer(RepeatCastTransformer.builder(3).stepDelay(6.0F).build())
                         .addEffect(new PlaySoundSpellEffect(
-                                Holder.direct(SoundEvents.BLAZE_SHOOT),
+                                SoundEvents.BLAZE_SHOOT,
                                 ConstantFloat.of(1.0F),
                                 UniformFloat.of(0.8F, 1.2F))
                         )

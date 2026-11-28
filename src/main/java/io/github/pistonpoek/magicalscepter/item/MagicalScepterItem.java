@@ -17,6 +17,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.level.Level;
 
 import java.util.Optional;
@@ -121,6 +122,11 @@ public class MagicalScepterItem extends Item implements AttackItem {
         itemStack.hurtAndBreak(1, caster, hand.asEquipmentSlot());
 
         return !itemStack.isEmpty() ? itemStack : replacementStack;
+    }
+
+    @Override
+    public ItemUseAnimation getUseAnimation(final ItemStack itemStack) {
+        return ItemUseAnimation.MAGICALSCEPTER_SCEPTER;
     }
 
     @Override

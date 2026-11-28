@@ -7,12 +7,12 @@ import io.github.pistonpoek.magicalscepter.mixson.advancement.nether.AllEffectsM
 import io.github.pistonpoek.magicalscepter.mixson.loot.AbandonedCampSecretChestMapMixson;
 import io.github.pistonpoek.magicalscepter.mixson.world.BiomeSpawnEntryMixson;
 import io.github.pistonpoek.magicalscepter.util.ModIdentifier;
-import net.minecraft.SharedConstants;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.DevUtil;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.biome.Biome;
@@ -116,7 +116,7 @@ public class MixsonEvents {
     }
 
     private static ErrorPolicy getErrorPolicy() {
-        return SharedConstants.IS_RUNNING_IN_IDE ?
+        return DevUtil.IS_RUNNING_IN_IDE ?
                 ErrorPolicy.THROW :
                 ErrorPolicy.LOG;
     }

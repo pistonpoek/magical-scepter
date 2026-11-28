@@ -1,18 +1,16 @@
 package io.github.pistonpoek.magicalscepter.world;
 
-import com.mojang.brigadier.arguments.ArgumentType;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.serialization.Codec;
 import io.github.pistonpoek.magicalscepter.util.ModIdentifier;
+import net.minecraft.advancements.predicates.MinMaxBounds;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.SerializableArgument;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.flag.FeatureFlagSet;
-import net.minecraft.world.level.gamerules.GameRule;
-import net.minecraft.world.level.gamerules.GameRuleCategory;
-import net.minecraft.world.level.gamerules.GameRuleType;
-import net.minecraft.world.level.gamerules.GameRuleTypeVisitor;
-import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.level.gamerules.*;
 
 import java.util.function.ToIntFunction;
 
@@ -41,7 +39,7 @@ public class ModGameRules {
                 name,
                 category,
                 GameRuleType.BOOL,
-                BoolArgumentType.bool(),
+                BooleanArgument.INSTANCE,
                 Codec.BOOL,
                 defaultValue,
                 FeatureFlagSet.of(),
@@ -52,23 +50,23 @@ public class ModGameRules {
 
     private static GameRule<Integer> registerIntRule(String name, GameRuleCategory category, int defaultValue,
                                                      int minValue) {
-        return registerIntRule(name, category, defaultValue, minValue, Integer.MAX_VALUE, FeatureFlagSet.of());
+        return registerIntRule(name, category, defaultValue, MinMaxBounds.Bounds.atLeast(minValue), FeatureFlagSet.of());
     }
 
     private static GameRule<Integer> registerIntRule(String name, GameRuleCategory category, int defaultValue,
                                                      int minValue, int maxValue) {
-        return registerIntRule(name, category, defaultValue, minValue, maxValue, FeatureFlagSet.of());
+        return registerIntRule(name, category, defaultValue, MinMaxBounds.Bounds.between(minValue, maxValue), FeatureFlagSet.of());
     }
 
     private static GameRule<Integer> registerIntRule(String name, GameRuleCategory category, int defaultValue,
-                                                     int minValue, int maxValue, FeatureFlagSet requiredFeatures
+                                                     MinMaxBounds.Bounds<Integer> bounds, FeatureFlagSet requiredFeatures
     ) {
         return register(
                 name,
                 category,
                 GameRuleType.INT,
-                IntegerArgumentType.integer(minValue, maxValue),
-                Codec.intRange(minValue, maxValue),
+                new IntegerArgument(bounds),
+                ExtraCodecs.inRange(Codec.INT, bounds.asRange()),
                 defaultValue,
                 requiredFeatures,
                 GameRuleTypeVisitor::visitInteger,
@@ -80,7 +78,7 @@ public class ModGameRules {
             String name,
             GameRuleCategory category,
             GameRuleType type,
-            ArgumentType<T> argumentType,
+            SerializableArgument.ContextFree<T> argument,
             Codec<T> codec,
             T defaultValue,
             FeatureFlagSet requiredFeatures,
@@ -89,7 +87,7 @@ public class ModGameRules {
     ) {
         return Registry.register(
                 BuiltInRegistries.GAME_RULE, ModIdentifier.of(name),
-                new GameRule<>(category, type, argumentType, acceptor, codec, commandResultSupplier,
+                new GameRule<>(category, type, argument, acceptor, codec, commandResultSupplier,
                         defaultValue, requiredFeatures)
         );
     }

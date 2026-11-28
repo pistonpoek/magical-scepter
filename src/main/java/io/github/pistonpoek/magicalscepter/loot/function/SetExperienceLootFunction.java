@@ -7,6 +7,7 @@ import io.github.pistonpoek.magicalscepter.component.ScepterExperienceComponent;
 import net.minecraft.core.Holder;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
@@ -60,6 +61,9 @@ public class SetExperienceLootFunction extends LootItemConditionalFunction {
         ScepterExperienceComponent.set(itemStack, experience);
         return itemStack;
     }
+
+    @Override
+    protected void validateCustom(ValidationContext context) { }
 
     /**
      * Create a set experience loot function with specified loot number provider.

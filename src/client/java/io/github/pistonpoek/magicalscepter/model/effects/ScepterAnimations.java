@@ -17,7 +17,7 @@ import net.minecraft.world.entity.HumanoidArm;
  */
 public class ScepterAnimations {
     private static float progress(final float time, final float start, final float end) {
-        return Mth.clamp(Mth.inverseLerp(time, start, end), 0.0F, 1.0F);
+        return Mth.clampedMap(time, start, end, 0.0F, 1.0F);
     }
 
     /**
@@ -95,7 +95,7 @@ public class ScepterAnimations {
      * @param invert    Value to use for mirroring animation for other arm. (Either 1 or -1)
      * @param arm       Humanoid arm to animate for.
      *
-     * @see net.minecraft.client.model.effects.SpearAnimations#firstPersonAttack(float, PoseStack, int, HumanoidArm)
+     * @see net.minecraft.client.model.effects.SpearAnimations#firstPersonAttack(float, PoseStack, int, double, boolean) 
      */
     public static void firstPersonSwing(final float animation, final PoseStack poseStack, final int invert, final HumanoidArm arm) {
         float startingAmount = Ease.inOutSine(progress(animation, 0.0F, 0.05F));

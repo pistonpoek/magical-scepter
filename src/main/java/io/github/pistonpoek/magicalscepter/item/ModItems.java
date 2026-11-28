@@ -18,6 +18,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.*;
@@ -28,8 +29,6 @@ import net.minecraft.world.item.component.UseCooldown;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
-
-import static io.github.pistonpoek.magicalscepter.util.SpawnEggDispenserBehavior.addSpawnEggDispenserBehavior;
 
 /**
  * Mod specific class that provides similar functionality to respective vanilla class.
@@ -62,7 +61,7 @@ public class ModItems {
     public static final Item OLD_TAIGA_CABIN_MAP = registerItem(ModItemIds.OLD_TAIGA_CABIN_MAP, MapItem::new, mapProperties());
 
     public static final Item SORCERER_SPAWN_EGG = register(ModItemIds.SORCERER_SPAWN_EGG, SpawnEggItem::new,
-            new Item.Properties().spawnEgg(ModEntityTypes.SORCERER));
+            new Item.Properties().spawns(ModEntityTypes.SORCERER).dispensed(DispenseBehaviorIds.SPAWN_EGG));
 
     /**
      * Initialize the class for the static fields.
@@ -74,8 +73,6 @@ public class ModItems {
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(ModItems::addItemsToCombatItemGroup);
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(ModItems::addItemsToIngredientsGroup);
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(ModItems::addItemsToSpawnEggsGroup);
-
-        addSpawnEggDispenserBehavior(SORCERER_SPAWN_EGG);
     }
 
     /**

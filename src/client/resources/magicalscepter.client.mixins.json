@@ -12,7 +12,6 @@
         "network.ClientPlayNetworkHandlerMixin",
         "render.FirstPersonHandsAndItemsRendererMixin",
         "render.entity.layers.ItemInHandLayerMixin",
-        "render.item.tint.TintSourceTypesMixin"
     ],
     "injectors": {
         "defaultRequire": 1

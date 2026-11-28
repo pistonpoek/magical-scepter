@@ -14,9 +14,14 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
+/**
+ * Item tint source for a scepter.
+ *
+ * @param defaultColor Default color to use.
+ */
 @Environment(EnvType.CLIENT)
 public record ScepterTintSource(int defaultColor) implements ItemTintSource {
-    public static final MapCodec<ScepterTintSource> CODEC = RecordCodecBuilder.mapCodec(
+    public static final MapCodec<ScepterTintSource> MAP_CODEC = RecordCodecBuilder.mapCodec(
             instance -> instance.group(
                     ExtraCodecs.RGB_COLOR_CODEC.fieldOf("default").forGetter(ScepterTintSource::defaultColor)
             ).apply(instance, ScepterTintSource::new)
@@ -39,6 +44,6 @@ public record ScepterTintSource(int defaultColor) implements ItemTintSource {
 
     @Override
     public MapCodec<ScepterTintSource> type() {
-        return CODEC;
+        return MAP_CODEC;
     }
 }

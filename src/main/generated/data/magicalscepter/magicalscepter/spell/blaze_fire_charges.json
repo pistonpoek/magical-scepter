@@ -9,9 +9,7 @@
             "max_exclusive": 1.2,
             "min_inclusive": 0.8
           },
-          "sound": {
-            "sound_id": "minecraft:entity.blaze.shoot"
-          },
+          "sound": "minecraft:entity.blaze.shoot",
           "volume": 1.0
         }
       ],

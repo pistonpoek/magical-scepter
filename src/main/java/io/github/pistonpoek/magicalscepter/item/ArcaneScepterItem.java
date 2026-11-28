@@ -13,6 +13,7 @@ import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.level.Level;
 
 /**
@@ -94,5 +95,10 @@ public class ArcaneScepterItem extends Item {
             PlayerExperience.addOnlyExperience(user, -change);
         }
         ScepterExperienceComponent.add(itemStack, change);
+    }
+
+    @Override
+    public ItemUseAnimation getUseAnimation(final ItemStack itemStack) {
+        return ItemUseAnimation.MAGICALSCEPTER_SCEPTER;
     }
 }
