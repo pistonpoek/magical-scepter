@@ -1,7 +1,6 @@
 package io.github.pistonpoek.magicalscepter.mixin.client.gui.hud.bar;
 
 import io.github.pistonpoek.magicalscepter.gui.hud.ExperienceBarOverlay;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.contextualbar.ContextualBar;
@@ -22,7 +21,7 @@ public abstract class ExperienceBarMixin implements ContextualBar {
     private Minecraft minecraft;
 
     @Inject(at = @At("TAIL"), method = "extractBackground")
-    public void renderExperienceBarOverlay(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo callback) {
+    public void renderExperienceBarOverlay(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         LocalPlayer player = this.minecraft.player;
         int x = this.left(this.minecraft.getWindow());
         int y = this.top(this.minecraft.getWindow());
