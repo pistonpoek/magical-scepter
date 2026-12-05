@@ -5,7 +5,6 @@ import io.github.pistonpoek.magicalscepter.mixson.advancement.adventure.KillAMob
 import io.github.pistonpoek.magicalscepter.mixson.advancement.adventure.KillAllMobsMixson;
 import io.github.pistonpoek.magicalscepter.mixson.advancement.nether.AllEffectsMixson;
 import io.github.pistonpoek.magicalscepter.mixson.loot.AbandonedCampSecretChestMapMixson;
-import io.github.pistonpoek.magicalscepter.mixson.world.BiomeSpawnEntryMixson;
 import io.github.pistonpoek.magicalscepter.util.ModIdentifier;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -13,10 +12,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.DevUtil;
-import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.saveddata.maps.MapDecorationType;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
@@ -57,23 +53,6 @@ public class MixsonEvents {
         registerMixsonEvent(List.of(new Index(Identifier.parse("advancement/nether/all_effects"))),
                 ModIdentifier.identifier("all_effects_" + effectIdentifier.getPath()),
                 new AllEffectsMixson(effectIdentifier));
-    }
-
-    /**
-     * Register a monster spawn entry for a biome.
-     *
-     * @param biome Biome registry key to add a spawn entry for.
-     * @param group Spawn group to register spawn entry with.
-     * @param weight Weight of the spawn entry to register.
-     * @param entry Spawn entry to add in the specified biome.
-     */
-    public static void registerMonsterSpawnEntry(ResourceKey<Biome> biome, MobCategory group,
-                                                 int weight, MobSpawnSettings.SpawnerData entry) {
-        String name = ModIdentifier.identifier(String.join("_", "biome_spawn_entry",
-                biome.identifier().getPath(), entry.type().toShortString()));
-
-        registerMixsonEvent(biome, name,
-                new BiomeSpawnEntryMixson(group, weight, entry));
     }
 
     /**
