@@ -8,6 +8,7 @@ import io.github.pistonpoek.magicalscepter.entity.ModEntityTypes;
 import io.github.pistonpoek.magicalscepter.entity.effect.ModStatusEffects;
 import io.github.pistonpoek.magicalscepter.item.ModItems;
 import io.github.pistonpoek.magicalscepter.item.map.ModMapDecorationTypes;
+import io.github.pistonpoek.magicalscepter.loot.context.ModLootContextParamSets;
 import io.github.pistonpoek.magicalscepter.loot.function.ModLootFunctionTypes;
 import io.github.pistonpoek.magicalscepter.network.packet.ModPlayPackets;
 import io.github.pistonpoek.magicalscepter.particle.ModParticleTypes;
@@ -44,6 +45,7 @@ public class MagicalScepter implements ModInitializer {
         ModComponentPredicateTypes.init();
         ModEntityTypes.init();
         ModLootFunctionTypes.init();
+        ModLootContextParamSets.init();
         ModPlayPackets.init();
         ModCriteria.init();
         ModGameEvent.init();
