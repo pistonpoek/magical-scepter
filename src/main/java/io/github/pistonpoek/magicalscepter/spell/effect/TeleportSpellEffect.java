@@ -4,10 +4,13 @@ import com.mojang.serialization.MapCodec;
 import io.github.pistonpoek.magicalscepter.spell.cast.context.SpellContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
+import net.minecraft.util.BlockUtil;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.Set;
@@ -21,33 +24,29 @@ public record TeleportSpellEffect() implements SpellEffect {
         ServerLevel world = context.getWorld();
         Entity target = context.target();
 
-        double positionX = position.x();
-        double positionY = Mth.clampedLerp(
-                position.y(),
-                world.getMinY(),
-                world.getMinY() + world.getLogicalHeight() - 1
-        );
-        double positionZ = position.z();
+        BlockPos blockPos = BlockPos.containing(position);
+        BlockPos oldPos = target.blockPosition();
 
-        Vec3 targetPos = target.position();
-
-        BlockPos blockPos = BlockPos.containing(positionX, positionY, positionZ);
-        target.teleportTo(world, blockPos.getX() + 0.5, blockPos.getY(), blockPos.getZ() + 0.5, Set.of(), target.getYRot(), target.getXRot(), true);
-
-        if (!world.noCollision(target) || world.containsAnyLiquid(target.getBoundingBox())) {
-            target.teleportTo(world, targetPos.x(), targetPos.y(), targetPos.z(), Set.of(), target.getYRot(), target.getXRot(), true);
+        if (!(blockPos.getY() > world.getMinY()
+                && world.getWorldBorder().isWithinBounds(position)
+                && world.noCollision(target, new AABB(blockPos).deflate(1.0E-6), true))) {
             return;
         }
 
-        if (target.isPassenger()) {
-            target.stopRiding();
+        target.teleportTo(world, blockPos.getX() + 0.5, blockPos.getY(), blockPos.getZ() + 0.5, Set.of(), target.getYRot(), target.getXRot(), true);
+
+        if (!(target instanceof LivingEntity living && living.isFallFlying())) {
+            target.setDeltaMovement(target.getDeltaMovement().multiply(1.0, 0.0, 1.0));
+            target.setOnGround(true);
         }
 
-        world.gameEvent(GameEvent.TELEPORT, blockPos, GameEvent.Context.of(target));
-        target.resetFallDistance();
         if (target instanceof PathfinderMob pathAwareEntity) {
             pathAwareEntity.getNavigation().stop();
         }
+
+        world.gameEvent(GameEvent.TELEPORT, blockPos, GameEvent.Context.of(target));
+        int packedDiff = BlockUtil.packDifferenceInPosition(oldPos, target.blockPosition(), 127, 127, 127);
+        world.levelEvent(target, LevelEvent.PARTICLES_CONSUME_EFFECT_TELEPORT, blockPos, packedDiff);
     }
 
     @Override
