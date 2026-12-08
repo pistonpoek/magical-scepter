@@ -42,7 +42,8 @@ public class SpellWitherSkullEntityRenderer extends EntityRenderer<SpellWitherSk
         return LayerDefinition.create(modelData, 64, 64);
     }
 
-    protected int getBlockLight(SpellWitherSkullEntity entity, BlockPos blockPos) {
+    @Override
+    protected int getBlockLightLevel(SpellWitherSkullEntity entity, BlockPos blockPos) {
         return 15;
     }
 
@@ -64,11 +65,13 @@ public class SpellWitherSkullEntityRenderer extends EntityRenderer<SpellWitherSk
         super.submit(renderState, matrixStack, orderedRenderCommandQueue, cameraRenderState);
     }
 
+    @Override
     public SpellWitherSkullEntityRenderState createRenderState() {
         return new SpellWitherSkullEntityRenderState();
     }
 
-    public void updateRenderState(SpellWitherSkullEntity entity,
+    @Override
+    public void extractRenderState(SpellWitherSkullEntity entity,
                                   SpellWitherSkullEntityRenderState renderState, float f) {
         super.extractRenderState(entity, renderState, f);
         renderState.skullState.yRot = entity.getYRot(f);

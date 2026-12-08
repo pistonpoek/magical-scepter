@@ -5,3 +5,5 @@ extend-enum  net/minecraft/world/item/SwingAnimationType  MAGICALSCEPTER_SWIRL
 extend-enum  net/minecraft/world/item/ItemUseAnimation  MAGICALSCEPTER_SCEPTER
 
 accessible method net/minecraft/client/model/HumanoidModel setupAttackAnimation (Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V
+
+accessible method net/minecraft/client/renderer/entity/GuardianRenderer renderBeam (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/world/phys/Vec3;FFF)V

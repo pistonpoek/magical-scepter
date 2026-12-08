@@ -19,19 +19,20 @@ import net.minecraft.util.CommonColors;
 
 @Environment(EnvType.CLIENT)
 public class SpellDragonFireballRenderer extends EntityRenderer<SpellDragonFireballEntity, EntityRenderState> {
-        private static final Identifier TEXTURE = Identifier.withDefaultNamespace("textures/entity/enderdragon/dragon_fireball.png");
-        private static final RenderType LAYER = RenderTypes.entityCutout(TEXTURE);
+    private static final Identifier TEXTURE = Identifier.withDefaultNamespace("textures/entity/enderdragon/dragon_fireball.png");
+    private static final RenderType LAYER = RenderTypes.entityCutout(TEXTURE);
 
 	public SpellDragonFireballRenderer(EntityRendererProvider.Context context) {
         super(context);
     }
 
-        protected int getBlockLight(SpellDragonFireballEntity dragonFireballEntity, BlockPos blockPos) {
+    @Override
+    protected int getBlockLightLevel(SpellDragonFireballEntity dragonFireballEntity, BlockPos blockPos) {
         return 15;
     }
 
-        @Override
-        public void submit(EntityRenderState renderState, PoseStack matrices, SubmitNodeCollector
+    @Override
+    public void submit(EntityRenderState renderState, PoseStack matrices, SubmitNodeCollector
         queue, CameraRenderState cameraState) {
         matrices.pushPose();
         matrices.scale(2.0F, 2.0F, 2.0F);
@@ -46,7 +47,7 @@ public class SpellDragonFireballRenderer extends EntityRenderer<SpellDragonFireb
         super.submit(renderState, matrices, queue, cameraState);
     }
 
-        private static void produceVertex(VertexConsumer vertexConsumer, PoseStack.Pose matrix, int light, float x, int z, int textureU, int textureV) {
+    private static void produceVertex(VertexConsumer vertexConsumer, PoseStack.Pose matrix, int light, float x, int z, int textureU, int textureV) {
         vertexConsumer.addVertex(matrix, x - 0.5F, z - 0.25F, 0.0F)
                 .setColor(CommonColors.WHITE)
                 .setUv(textureU, textureV)
@@ -55,8 +56,8 @@ public class SpellDragonFireballRenderer extends EntityRenderer<SpellDragonFireb
                 .setNormal(matrix, 0.0F, 1.0F, 0.0F);
     }
 
-        @Override
-        public EntityRenderState createRenderState() {
+    @Override
+    public EntityRenderState createRenderState() {
         return new EntityRenderState();
     }
 }
